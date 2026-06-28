@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulado — Certificação de Compra de Mídia do TikTok</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#08080C; --cyan:#25F4EE; --magenta:#FE2C55;
+  --white:#F4F4F8; --muted:#9A9AB2; --dim:#6B6B82;
+  --card:rgba(255,255,255,.045); --card2:rgba(255,255,255,.07);
+  --border:rgba(255,255,255,.10); --border2:rgba(255,255,255,.18);
+  --cyan-dim:rgba(37,244,238,.14); --mag-dim:rgba(254,44,85,.14);
+  --gold:#FFD66B; --gold-dim:rgba(255,214,107,.13);
+  --green:#3BE08A; --green-dim:rgba(59,224,138,.13);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{min-height:100%}
+body{background:var(--bg);color:var(--white);font-family:'Hanken Grotesk',sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(60% 50% at 10% 6%,var(--cyan-dim),transparent 60%),radial-gradient(55% 50% at 92% 94%,var(--mag-dim),transparent 60%)}
+h1,h2,h3,h4,.display{font-family:'Bricolage Grotesque',sans-serif;line-height:1.04;letter-spacing:-.02em}
+.app{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:clamp(20px,4vw,46px) clamp(18px,4vw,34px) 90px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);margin-bottom:18px}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--magenta);box-shadow:0 0 12px var(--magenta)}
+.grad{background:linear-gradient(100deg,var(--cyan),var(--magenta));-webkit-background-clip:text;background-clip:text;color:transparent}
+.muted{color:var(--muted)} .small{font-size:.88rem}
+.scene{display:none;animation:rise .45s cubic-bezier(.2,.7,.2,1)}
+.scene.active{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* ---- START ---- */
+.start h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:800;margin-bottom:14px}
+.start .lead{font-size:clamp(1rem,1.6vw,1.18rem);color:var(--muted);max-width:640px}
+.infogrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:30px 0}
+@media(max-width:680px){.infogrid{grid-template-columns:repeat(2,1fr)}}
+.info{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px}
+.info .v{font-family:'Bricolage Grotesque';font-weight:800;font-size:1.7rem;line-height:1}
+.info .v.c{color:var(--cyan)} .info .v.m{color:var(--magenta)} .info .v.g{color:var(--gold)}
+.info .l{font-size:.8rem;color:var(--muted);margin-top:6px}
+.opts-toggle{display:flex;flex-direction:column;gap:12px;margin:26px 0}
+.tog{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 18px;cursor:pointer;transition:.2s}
+.tog:hover{border-color:var(--border2)}
+.tog .box{width:46px;height:26px;border-radius:50px;background:rgba(255,255,255,.12);position:relative;transition:.25s;flex:none}
+.tog .box::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.25s}
+.tog.on .box{background:var(--cyan)} .tog.on .box::after{left:23px}
+.tog .t{font-weight:600;font-size:.96rem}.tog .t small{display:block;color:var(--dim);font-weight:400;font-size:.82rem;margin-top:2px}
+.lenwrap{margin:24px 0 4px}
+.lenlabel{font-weight:600;font-size:.95rem;margin-bottom:10px}
+.lenpicker{display:flex;gap:10px;flex-wrap:wrap}
+.lenbtn{background:var(--card);border:1px solid var(--border2);color:var(--muted);border-radius:11px;padding:11px 18px;font-weight:700;font-family:'Bricolage Grotesque';cursor:pointer;transition:.2s;font-size:.95rem}
+.lenbtn:hover{color:var(--white);border-color:var(--white)}
+.lenbtn.on{background:var(--cyan);color:#04201f;border-color:var(--cyan)}
+.btn{font-family:'Bricolage Grotesque';font-weight:700;border:none;border-radius:13px;padding:15px 30px;font-size:1.02rem;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:10px}
+.btn.primary{background:linear-gradient(100deg,var(--cyan),#1ad0ca);color:#04201f}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 12px 30px -10px var(--cyan)}
+.btn.ghost{background:var(--card);color:var(--white);border:1px solid var(--border2)}
+.btn.ghost:hover{background:var(--card2)}
+.btn.mag{background:linear-gradient(100deg,var(--magenta),#d61d44);color:#fff}
+.btn.mag:hover{transform:translateY(-2px);box-shadow:0 12px 30px -10px var(--magenta)}
+.note{font-size:.82rem;color:var(--dim);margin-top:18px}
+
+/* ---- EXAM HUD ---- */
+.exHud{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:14px 0;margin-bottom:8px;background:linear-gradient(180deg,var(--bg) 70%,transparent)}
+.exHud .qn{font-family:'Bricolage Grotesque';font-weight:700;font-size:.95rem}
+.exHud .qn b{color:var(--cyan)}
+.timer{font-family:'Bricolage Grotesque';font-weight:800;font-size:1rem;color:var(--white);background:var(--card);border:1px solid var(--border2);border-radius:10px;padding:7px 13px}
+.timer.warn{color:var(--magenta);border-color:var(--magenta)}
+.pbar{height:6px;border-radius:50px;background:var(--card);overflow:hidden;margin-bottom:26px}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--magenta));width:0;transition:width .3s;border-radius:50px}
+
+.qcard{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:clamp(22px,3.4vw,34px)}
+.modtag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--magenta);background:var(--mag-dim);border-radius:50px;padding:5px 12px;margin-bottom:16px}
+.qtext{font-family:'Bricolage Grotesque';font-weight:600;font-size:clamp(1.15rem,2.4vw,1.5rem);line-height:1.3;margin-bottom:22px}
+.answers{display:flex;flex-direction:column;gap:11px}
+.ans{display:flex;gap:13px;align-items:flex-start;border:1px solid var(--border);border-radius:13px;padding:14px 17px;cursor:pointer;transition:.18s;font-size:1rem;color:var(--muted)}
+.ans .ltr{font-family:'Bricolage Grotesque';font-weight:700;color:var(--dim);flex:none;width:20px}
+.ans:hover{border-color:var(--border2);color:var(--white);background:var(--card2)}
+.ans.sel{border-color:var(--cyan);background:var(--cyan-dim);color:var(--white)}
+.ans.sel .ltr{color:var(--cyan)}
+.exNav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:24px;flex-wrap:wrap}
+.exNav .right{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.flagbtn{background:var(--card);border:1px solid var(--border2);color:var(--muted);border-radius:11px;padding:12px 18px;cursor:pointer;font-weight:600;font-size:.92rem;transition:.2s;font-family:inherit}
+.flagbtn:hover{color:var(--gold);border-color:var(--gold)}
+.flagbtn.on{color:var(--gold);border-color:var(--gold);background:var(--gold-dim)}
+.navbtn{background:var(--card);border:1px solid var(--border2);color:var(--white);border-radius:11px;padding:12px 20px;cursor:pointer;font-weight:600;font-size:.95rem;transition:.2s;font-family:inherit}
+.navbtn:hover:not(:disabled){background:var(--card2)} .navbtn:disabled{opacity:.35;cursor:not-allowed}
+
+.grid-nav{margin-top:26px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px}
+.grid-nav .gh{font-size:.78rem;color:var(--muted);margin-bottom:12px;display:flex;gap:16px;flex-wrap:wrap}
+.grid-nav .gh span{display:inline-flex;align-items:center;gap:6px}
+.dotc{width:11px;height:11px;border-radius:3px;display:inline-block}
+.dotc.a{background:var(--cyan)} .dotc.f{background:var(--gold)} .dotc.u{background:rgba(255,255,255,.14)}
+.gcells{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:7px}
+.gcell{aspect-ratio:1;border-radius:8px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--muted);font-family:'Bricolage Grotesque';font-weight:700;font-size:.82rem;cursor:pointer;transition:.15s}
+.gcell:hover{border-color:var(--border2)}
+.gcell.answered{background:var(--cyan-dim);color:var(--cyan);border-color:transparent}
+.gcell.flagged{background:var(--gold-dim);color:var(--gold);border-color:var(--gold)}
+.gcell.current{outline:2px solid var(--white);outline-offset:1px;color:var(--white)}
+
+/* ---- RESULTS ---- */
+.scorewrap{text-align:center;padding:18px 0 8px}
+.ring{width:200px;height:200px;margin:0 auto 18px;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring .pct{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .pct .big{font-family:'Bricolage Grotesque';font-weight:800;font-size:3rem;line-height:1}
+.ring .pct .sm{font-size:.8rem;color:var(--muted);margin-top:2px}
+.verdict{display:inline-flex;align-items:center;gap:10px;font-family:'Bricolage Grotesque';font-weight:800;font-size:1.3rem;padding:10px 24px;border-radius:50px;margin-bottom:8px}
+.verdict.pass{background:var(--green-dim);color:var(--green)}
+.verdict.fail{background:var(--mag-dim);color:var(--magenta)}
+.rstats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0}
+@media(max-width:600px){.rstats{grid-template-columns:1fr}}
+.rstat{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;text-align:center}
+.rstat .v{font-family:'Bricolage Grotesque';font-weight:800;font-size:1.7rem}
+.rstat .l{font-size:.8rem;color:var(--muted);margin-top:4px}
+.modbreak{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;margin-top:8px}
+.modbreak h4{font-size:1.05rem;margin-bottom:16px}
+.mrow{display:grid;grid-template-columns:1fr 2.2fr auto;gap:12px;align-items:center;margin-bottom:11px;font-size:.9rem}
+.mrow .mname{color:var(--muted)}
+.mtrack{height:9px;background:rgba(255,255,255,.07);border-radius:50px;overflow:hidden}
+.mtrack i{display:block;height:100%;border-radius:50px;background:linear-gradient(90deg,var(--cyan),var(--magenta))}
+.mscore{font-family:'Bricolage Grotesque';font-weight:700;font-size:.85rem;min-width:42px;text-align:right}
+
+/* ---- REVIEW ---- */
+.review{margin-top:14px}
+.rev-q{background:var(--card);border:1px solid var(--border);border-left-width:4px;border-radius:14px;padding:20px 22px;margin-bottom:14px}
+.rev-q.ok{border-left-color:var(--green)} .rev-q.no{border-left-color:var(--magenta)}
+.rev-q .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:12px}
+.rev-q .qx{font-family:'Bricolage Grotesque';font-weight:600;font-size:1.05rem;line-height:1.3}
+.rev-q .badge{flex:none;font-size:.72rem;font-weight:700;padding:4px 11px;border-radius:50px;white-space:nowrap}
+.badge.ok{background:var(--green-dim);color:var(--green)} .badge.no{background:var(--mag-dim);color:var(--magenta)}
+.rev-line{font-size:.92rem;margin:5px 0;padding-left:2px}
+.rev-line .tag{font-weight:700} .rev-line.you .tag{color:var(--magenta)} .rev-line.cor .tag{color:var(--green)}
+.rev-line .txt{color:var(--muted)}
+.rev-exp{margin-top:12px;border-top:1px solid var(--border);padding-top:12px;font-size:.9rem;color:var(--muted)}
+.rev-exp b{color:var(--gold)}
+.filters{display:flex;gap:8px;margin:18px 0;flex-wrap:wrap}
+.fbtn{background:var(--card);border:1px solid var(--border2);color:var(--muted);border-radius:50px;padding:8px 16px;font-size:.85rem;font-weight:600;cursor:pointer;font-family:inherit;transition:.2s}
+.fbtn.on{background:var(--white);color:#000;border-color:var(--white)}
+.center{text-align:center}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(6,6,10,.8);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:24px}
+.modal.open{display:flex}
+.modal .box{background:#0d0d15;border:1px solid var(--border2);border-radius:18px;padding:30px;max-width:420px;text-align:center}
+.modal h3{font-size:1.4rem;margin-bottom:10px}
+.modal p{color:var(--muted);margin-bottom:22px}
+.modal .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.brand{position:fixed;bottom:16px;left:0;right:0;text-align:center;font-size:.76rem;color:var(--dim);z-index:5;pointer-events:none}
+.brand b .c{color:var(--cyan)}.brand b .m{color:var(--magenta)}
+kbd{background:var(--card2);border:1px solid var(--border2);border-radius:5px;padding:1px 7px;font-size:.74rem;color:var(--muted);font-family:inherit}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ============ START ============ -->
+  <section class="scene start active" id="scStart">
+    <div class="eyebrow"><span class="dot"></span> Simulado oficial de preparação</div>
+    <h1>Simulado completo<br><span class="grad">Compra de Mídia · TikTok</span></h1>
+    <p class="lead">Um teste prático com questões de preparação cobrindo os 9 módulos do exame. Cada tentativa sorteia questões diferentes do banco. Corrige sozinho, mostra sua nota, o desempenho por módulo e a explicação de cada questão.</p>
+    <div class="infogrid">
+      <div class="info"><div class="v c" id="infCount">50</div><div class="l">questões</div></div>
+      <div class="info"><div class="v m">9</div><div class="l">módulos cobertos</div></div>
+      <div class="info"><div class="v g">80%</div><div class="l">meta de aprovação</div></div>
+      <div class="info"><div class="v" id="infTime">75min</div><div class="l">tempo sugerido</div></div>
+    </div>
+    <div class="lenwrap">
+      <div class="lenlabel">Tamanho do simulado <span class="muted small">· banco de <span id="bankTotal">98</span> questões</span></div>
+      <div class="lenpicker" id="lenPicker">
+        <button class="lenbtn" data-n="25">25 questões</button>
+        <button class="lenbtn on" data-n="50">50 questões</button>
+        <button class="lenbtn" data-n="0">Todas</button>
+      </div>
+    </div>
+    <div class="opts-toggle">
+      <div class="tog on" id="togShuffle"><div class="box"></div><div class="t">Embaralhar questões<small>Ordem diferente a cada tentativa</small></div></div>
+      <div class="tog on" id="togTimer"><div class="box"></div><div class="t">Cronômetro de 60 minutos<small>Envia automaticamente ao zerar (desligue para treino sem pressão)</small></div></div>
+    </div>
+    <button class="btn primary" id="startBtn">Iniciar simulado →</button>
+    <p class="note">Material de estudo não oficial · baseado no Guia de Estudos do TikTok (mai/2024). A meta de 80% é uma referência de preparação.</p>
+  </section>
+
+  <!-- ============ EXAM ============ -->
+  <section class="scene" id="scExam">
+    <div class="exHud">
+      <div class="qn">Questão <b id="curQ">1</b> de <span id="totQ">40</span></div>
+      <div class="timer" id="timer" style="display:none">60:00</div>
+    </div>
+    <div class="pbar"><i id="pbar"></i></div>
+
+    <div class="qcard">
+      <span class="modtag" id="modTag">Módulo</span>
+      <div class="qtext" id="qText">…</div>
+      <div class="answers" id="answers"></div>
+    </div>
+
+    <div class="exNav">
+      <button class="navbtn" id="prevBtn">‹ Anterior</button>
+      <div class="right">
+        <button class="flagbtn" id="flagBtn">⚑ Marcar p/ revisar</button>
+        <button class="navbtn" id="nextBtn">Próxima ›</button>
+        <button class="btn mag" id="finishBtn" style="padding:12px 22px">Finalizar ✓</button>
+      </div>
+    </div>
+
+    <div class="grid-nav">
+      <div class="gh">
+        <span><i class="dotc a"></i> Respondida</span>
+        <span><i class="dotc f"></i> Marcada</span>
+        <span><i class="dotc u"></i> Em branco</span>
+      </div>
+      <div class="gcells" id="gcells"></div>
+    </div>
+  </section>
+
+  <!-- ============ RESULTS ============ -->
+  <section class="scene" id="scResult">
+    <div class="scorewrap">
+      <div class="ring">
+        <svg width="200" height="200" viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="86" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="16"/>
+          <circle id="ringFill" cx="100" cy="100" r="86" fill="none" stroke="url(#g)" stroke-width="16" stroke-linecap="round" stroke-dasharray="540" stroke-dashoffset="540"/>
+          <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#25F4EE"/><stop offset="1" stop-color="#FE2C55"/></linearGradient></defs>
+        </svg>
+        <div class="pct"><span class="big" id="pctBig">0%</span><span class="sm">acertos</span></div>
+      </div>
+      <div class="verdict" id="verdict">—</div>
+      <p class="muted" id="verdictSub" style="max-width:540px;margin:6px auto 0"></p>
+    </div>
+    <div class="rstats">
+      <div class="rstat"><div class="v" style="color:var(--green)" id="rCorrect">0</div><div class="l">acertos</div></div>
+      <div class="rstat"><div class="v" style="color:var(--magenta)" id="rWrong">0</div><div class="l">erros</div></div>
+      <div class="rstat"><div class="v" id="rTime">—</div><div class="l">tempo</div></div>
+    </div>
+    <div class="modbreak">
+      <h4>Desempenho por módulo</h4>
+      <div id="modRows"></div>
+    </div>
+    <div class="center" style="margin-top:26px">
+      <button class="btn primary" id="reviewBtn">Revisar respostas ↓</button>
+      <button class="btn ghost" id="retryBtn" style="margin-left:8px">↻ Refazer simulado</button>
+    </div>
+
+    <div class="review" id="reviewBlock" style="display:none">
+      <h2 style="font-size:1.6rem;margin:34px 0 4px">Gabarito comentado</h2>
+      <div class="filters">
+        <button class="fbtn on" data-f="all">Todas</button>
+        <button class="fbtn" data-f="wrong">Só erros</button>
+        <button class="fbtn" data-f="correct">Só acertos</button>
+      </div>
+      <div id="reviewList"></div>
+      <div class="center" style="margin-top:20px">
+        <button class="btn ghost" id="retryBtn2">↻ Refazer simulado</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="brand"><b><span class="c">Tik</span><span class="m">Tok</span></b> · Simulado de Certificação</div>
+
+<!-- finish confirm modal -->
+<div class="modal" id="modal">
+  <div class="box">
+    <h3 id="modalTitle">Finalizar simulado?</h3>
+    <p id="modalText">Você ainda tem questões em branco. Deseja enviar mesmo assim?</p>
+    <div class="row">
+      <button class="btn ghost" id="modalCancel">Continuar respondendo</button>
+      <button class="btn mag" id="modalConfirm">Finalizar agora</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const MODULES={1:"Contas & plataformas",2:"Criativos",3:"Política de anúncios",4:"Produtos de anúncio",5:"Conexões de dados",6:"Campanhas",7:"Segmentação",8:"Lances & otimização",9:"Relatórios & mensuração"};
+
+const QUESTIONS=[
+// ---- M1 ----
+{m:1,q:"Qual interface do TikTok for Business é a PRIMEIRA etapa para estabelecer um negócio na plataforma?",o:["TikTok Ads Manager","Business Account do TikTok","Central de Negócios","Central de Criativos"],c:1,e:"A Business Account é o ponto de partida: é o perfil comercial que libera análises, geração de leads orgânicos e ferramentas de criativos."},
+{m:1,q:"Na Central de Negócios, qual função permite controlar e gerenciar TODOS os componentes (pessoas, contas e assets)?",o:["Padrão","Operador","Administrador","Analista financeiro"],c:2,e:"O Administrador da Central de Negócios tem controle total. A função Padrão só trabalha nos assets atribuídos e não altera configurações."},
+{m:1,q:"Quais são as três funções disponíveis para uma conta de anúncios no TikTok Ads Manager?",o:["Administrador, Editor, Visualizador","Administrador, Operador, Analista","Proprietário, Gerente, Convidado","Admin, Padrão, Financeiro"],c:1,e:"As funções da conta de anúncios são Administrador (acesso total), Operador (cria/edita sem finanças) e Analista (só visualiza e baixa relatórios)."},
+{m:1,q:"Quantas categorias de emblema existem no programa de Parceiros de Marketing do TikTok (TMP)?",o:["3","4","5","7"],c:2,e:"São 5 emblemas: Agência, Gerenciamento de campanhas, Criativo, Mensuração e Comércio."},
+// ---- M2 ----
+{m:2,q:"Quantos Códigos de criativos fundamentais o TikTok definiu como princípios para anúncios eficazes?",o:["4","6","8","10"],c:1,e:"São 6 Códigos de criativos, encontrados no Localizador de dicas do criativo, na Central de Criativos."},
+{m:2,q:"Qual é a estrutura narrativa recomendada para um vídeo eficaz no TikTok?",o:["Logo, slogan e preço","Gancho, corpo e call-to-action","Introdução, depoimento e desconto","Problema, solução e formulário"],c:1,e:"Comece com um gancho que prende nos primeiros segundos, siga com um corpo informativo e finalize com um CTA forte."},
+{m:2,q:"Qual é a melhor prática para combater a fadiga do criativo?",o:["Criar novos grupos de anúncios do zero","Reduzir o orçamento do grupo","Atualizar os criativos, adicionando novos vídeos aos grupos existentes","Pausar a campanha por 7 dias"],c:2,e:"Atualize os CRIATIVOS (não os grupos de anúncios). Adicionar vídeos novos aos grupos existentes prolonga a campanha sem perder o aprendizado."},
+{m:2,q:"O que os Spark Ads permitem ao anunciante?",o:["Criar anúncios apenas em imagem estática","Transformar conteúdo orgânico (próprio ou de criador autorizado) em anúncio, mantendo o engajamento","Veicular anúncios sem passar pela análise","Garantir a primeira posição ao abrir o app"],c:1,e:"Spark Ads transformam posts orgânicos em anúncios mantendo curtidas, comentários e o som clicável — somando alcance pago e orgânico."},
+// ---- M3 ----
+{m:3,q:"O que significa um produto classificado como 'Restrito' nas políticas do TikTok?",o:["Proibido em todos os países","Permitido em alguns países/regiões, com limitações","Permitido apenas para Business Accounts verificadas","Permitido somente em campanhas de marca"],c:1,e:"Restrito = permitido em alguns lugares sob condições (aviso legal, controle de idade, certificados). Proibido = nenhum país. Permitido = a maioria."},
+{m:3,q:"O processo de análise de anúncios do TikTok é composto por quais etapas?",o:["Verificação de elegibilidade e verificação das políticas de anúncios","Verificação de orçamento e verificação de criativo","Análise humana e análise jurídica","Verificação de idioma e verificação de pagamento"],c:0,e:"São 2 etapas: (1) elegibilidade — o produto pode ser anunciado? — e (2) políticas — a campanha está em conformidade? Resultado: aprovado ou rejeitado."},
+{m:3,q:"Qual das alterações abaixo NÃO costuma acionar uma nova análise do anúncio?",o:["Trocar o vídeo do anúncio","Alterar o URL de destino","Mudar a segmentação do grupo de anúncios","Pausar e reativar o anúncio sem outras mudanças"],c:3,e:"Editar vídeo, imagem, nome de exibição, URL, deeplink, segmentação ou rastreamento aciona reanálise. Apenas pausar/reativar sem mudanças, não."},
+{m:3,q:"Ao publicar conteúdo de marca EM NOME DE OUTRA empresa, como o vídeo é rotulado na divulgação de conteúdo?",o:["Conteúdo promocional","Parceria paga","Publicidade","Anúncio patrocinado"],c:1,e:"Promovendo a própria marca → 'Conteúdo promocional'. Em nome de terceiros → 'Parceria paga'. A divulgação não afeta a distribuição do vídeo."},
+// ---- M4 ----
+{m:4,q:"Qual formato é o PRIMEIRO anúncio que o usuário vê ao abrir o app TikTok?",o:["Top Feed","Pulse","TopView","In-Feed padrão"],c:2,e:"O TopView aparece assim que o app é aberto (5–60s, tela cheia, som) — a única exceção ao 'todo anúncio aparece no feed Para você'. O Top Feed é o 1º In-Feed dentro do feed."},
+{m:4,q:"Ao lado de qual conteúdo o produto Pulse posiciona os seus anúncios?",o:["Os 4% principais conteúdos em alta do TikTok","Qualquer conteúdo da categoria escolhida","Apenas conteúdo de criadores parceiros","Os vídeos mais antigos da plataforma"],c:0,e:"O Pulse posiciona o anúncio ao lado dos 4% melhores conteúdos em alta, determinados pela pontuação Pulse — aumentando relevância e adequação à marca."},
+{m:4,q:"Qual tipo de compra garante alcance previsível, reservando inventário com antecedência a um custo fixo?",o:["Leilão","Alcance e Frequência","Custo por clique","Lance híbrido"],c:1,e:"Alcance e Frequência (A&F) reserva inventário antecipado a custo fixo com frequência controlada — ideal para lançamentos amplos e planejamento. O leilão não garante posicionamento."},
+{m:4,q:"A página instantânea do TikTok carrega aproximadamente quanto mais rápido que uma página de destino padrão no celular?",o:["2x mais rápido","5x mais rápido","Até 11x mais rápido","Até 20x mais rápido"],c:2,e:"A página instantânea carrega até 11x mais rápido, melhorando a experiência e reduzindo desistências."},
+{m:4,q:"Os anúncios de catálogo são um formato específico de qual objetivo?",o:["Alcance","Conversões no website (venda de produtos)","Geração de leads","Interação da comunidade"],c:1,e:"Anúncios de catálogo são um tipo de Conversões no website voltado à venda de produtos, com retargeting (ex.: quem adicionou ao carrinho) e destino dinâmico."},
+// ---- M5 ----
+{m:5,q:"Qual conexão de dados é uma conexão SERVIDOR-A-SERVIDOR, mais confiável e resistente a bloqueadores?",o:["Pixel do TikTok","API de eventos","Cookie de terceiros","Tag de pixel dinâmica"],c:1,e:"A API de eventos conecta servidor a servidor, captura o que o pixel perde e cobre web, app e off-line. A recomendação é usar Pixel + API juntos."},
+{m:5,q:"Qual tipo de evento NÃO pode ser usado para otimização de campanha?",o:["Eventos padrão","Eventos personalizados","Eventos de conclusão de pagamento","Eventos de adicionar ao carrinho"],c:1,e:"Eventos personalizados servem para relatório e rastreamento, mas NÃO otimizam. Só os eventos padrão garantem otimização e criação de audiência."},
+{m:5,q:"Qual algoritmo de hash a Correspondência avançada usa para proteger os dados de contato?",o:["MD5","AES-128","SHA-256","RSA"],c:2,e:"A Correspondência avançada envia dados de contato com hash SHA-256 (padrão do setor) para casar mais conversões com pessoas no TikTok."},
+{m:5,q:"Para anúncios de APP, qual é a configuração de conexão de dados recomendada?",o:["Somente o Pixel do TikTok","Trabalhar com um Parceiro de Mensuração Mobile (MMP)","Apenas a API de eventos da web","Google Tag Manager"],c:1,e:"Para apps, o recomendado é um MMP (ex.: AppsFlyer), que atribui e organiza dados do app. SDK e API de eventos do app são alternativas em Beta."},
+// ---- M6 ----
+{m:6,q:"A fase de aprendizado dura quanto tempo e quantas conversões são necessárias para concluí-la?",o:["3 dias e 25 conversões","7 dias e 50 conversões","14 dias e 100 conversões","7 dias e 100 conversões"],c:1,e:"A fase de aprendizado é um processo de ~7 dias; ao atingir 50 conversões, o sistema estabiliza a veiculação."},
+{m:6,q:"Quantos anúncios, no máximo, você pode ter por grupo de anúncios?",o:["5","10","20","Ilimitado"],c:2,e:"Até 20 anúncios por grupo, o que permite testar diferentes versões do criativo."},
+{m:6,q:"A Otimização de Orçamento de Campanha (CBO) NÃO funciona quando:",o:["Há mais de 5 grupos de anúncios","Existe apenas 1 grupo de anúncios ativo na campanha","Se usa orçamento diário","Se usa a estratégia Limite de custo"],c:1,e:"A CBO distribui o orçamento ENTRE grupos por performance, então precisa de vários (recomenda-se 3 a 5). Com 1 grupo só, não há o que distribuir."},
+{m:6,q:"Quais são as práticas recomendadas de assets para uma campanha Smart+?",o:["Pelo menos 6 vídeos e 5 textos de anúncio","Exatamente 1 vídeo e 1 texto","No máximo 3 vídeos","Apenas imagens estáticas"],c:0,e:"Para Smart+, suba pelo menos 6 vídeos e 5 textos, orçamento diário ≥ 10x o CPA e rode por ≥ 7 dias para a IA testar combinações."},
+{m:6,q:"No teste A/B do TikTok Ads Manager, quais variáveis podem ser testadas?",o:["Apenas o criativo","Segmentação, Lances e otimização, ou Criativo","Apenas o orçamento","Qualquer combinação de até 5 variáveis ao mesmo tempo"],c:1,e:"O teste A/B isola UMA variável por vez: Segmentação, Lances e otimização, ou Criativo. Rode por ≥ 7 dias (máx 30) com audiência grande."},
+{m:6,q:"Sobre orçamento de grupo de anúncios, qual afirmação é VERDADEIRA?",o:["É possível mudar de vitalício para diário a qualquer momento","Não é possível mudar de orçamento vitalício para diário depois de configurado e ativo","Mudanças de orçamento têm efeito imediato e estável","O orçamento diário não permite ritmo uniforme"],c:1,e:"Depois de ativo, um grupo não muda de orçamento vitalício para diário. Além disso, mudanças precisam de ≥ 2 dias para estabilizar."},
+// ---- M7 ----
+{m:7,q:"Na segmentação ampla, qual percentual de alcance dos usuários potenciais define uma audiência 'Bastante ampla'?",o:["50% ou mais","65% ou mais","80% ou mais","95% ou mais"],c:2,e:"A meta da segmentação ampla é alcançar 80% ou mais dos usuários potenciais do país — classificada como 'Bastante ampla'."},
+{m:7,q:"Qual é o tamanho mínimo da audiência-fonte para criar uma audiência semelhante?",o:["100","500","1.000","10.000"],c:2,e:"O tamanho mínimo da audiência-fonte (e também da audiência personalizada) é de 1.000 usuários."},
+{m:7,q:"Qual configuração de audiência semelhante é a RECOMENDADA pelo TikTok?",o:["Estreita","Equilibrada","Ampla","Personalizada"],c:1,e:"A configuração Equilibrada é a recomendada — meio-termo entre similaridade e alcance. Estreita = mais parecida (menos alcance); Ampla = mais alcance (menos similar)."},
+{m:7,q:"Qual é a diferença entre segmentação por interesse e por comportamento?",o:["Interesse é paga; comportamento é orgânica","Interesse usa dados de longo prazo; comportamento usa ações recentes","São sinônimos","Comportamento só funciona para apps"],c:1,e:"Interesse baseia-se em afinidades de longo prazo; comportamento foca ações recentes (interações com vídeos, criadores, hashtags)."},
+// ---- M8 ----
+{m:8,q:"A estratégia de lance 'Veiculação máxima' funciona com qual tipo de orçamento?",o:["Apenas orçamento diário","Apenas orçamento vitalício","Ambos","Nenhum — exige lance manual"],c:0,e:"A Veiculação máxima (baseada em investimento) só funciona com orçamento diário. Para ativá-la, deixe a meta de CPA/CPC em branco."},
+{m:8,q:"Qual é o evento de faturamento PADRÃO para os objetivos de Conversões na web, Promoção no app e Geração de leads?",o:["CPM","CPM otimizado (oCPM)","CPC","CPV"],c:1,e:"O CPM otimizado (oCPM) é o padrão para Conversões, App e Leads — paga por mil impressões otimizadas para quem provavelmente converte."},
+{m:8,q:"O leilão de lances do TikTok opera em qual modelo?",o:["Primeiro preço","Segundo preço","Preço fixo","Leilão reverso"],c:1,e:"É leilão de segundo preço: o vencedor paga 1 centavo acima do segundo maior lance (ex.: lance de US$8,50 vence US$8,00 e paga US$8,01)."},
+{m:8,q:"A solução 'AEO total' (otimização para vários eventos de compra) está disponível apenas para:",o:["iOS","Android","Web","TopView"],c:1,e:"A AEO total está disponível somente para campanhas Android otimizadas para eventos de compra, atribuindo compras num período de 7 dias."},
+{m:8,q:"Na otimização baseada em valor (VBO), qual é a recomendação para definir o ROAS mínimo?",o:["100% do ROAS médio dos últimos 30 dias","80% do ROAS médio da conta nos últimos 7 dias","Sempre 2,0","O dobro do CPA"],c:1,e:"Recomenda-se definir o ROAS mínimo em ~80% do ROAS médio da conta nos últimos 7 dias. 'Maior valor' é a estratégia padrão da VBO."},
+// ---- M9 ----
+{m:9,q:"Quais são as janelas de atribuição PADRÃO do TikTok?",o:["Clique de 1 dia e visualização de 1 dia","Clique de 28 dias e visualização de 7 dias","Clique de 7 dias e visualização de 1 dia","Clique de 14 dias e visualização de 7 dias"],c:2,e:"O padrão é clique de 7 dias e visualização de 1 dia. Janelas de clique disponíveis: 1/7/14/28 dias; de visualização: 1 e 7 dias."},
+{m:9,q:"No Estudo de Brand Lift, qual pergunta é OBRIGATÓRIA em todos os estudos?",o:["Intenção de compra","Lembrança do anúncio (ad recall)","Preferência da marca","Recomendação"],c:1,e:"A lembrança do anúncio é obrigatória em todo Brand Lift para medir a eficácia do anúncio no aumento do reconhecimento. Meta: 500 respostas por grupo (tratamento e controle)."},
+{m:9,q:"Em um relatório do TikTok Ads Manager, como aparecem dimensões e métricas?",o:["Dimensões como colunas; métricas como linhas","Dimensões como linhas; métricas como colunas","Ambas como linhas","Ambas como gráficos"],c:1,e:"Dimensões (campanha, grupo, anúncio) viram linhas; métricas (alcance, frequência, impressões) viram colunas."},
+{m:9,q:"Qual métrica é calculada como custo dividido por conversão (ou instalação)?",o:["CPM","CPC","CPA","CTR"],c:2,e:"O CPA (custo por aquisição) = custo / conversão. O CPM é por mil impressões, o CPC por clique e a CTR é a taxa de cliques."},
+
+// ===== EXPANSÃO — M1 =====
+{m:1,q:"Qual recurso da Business Account cumprimenta clientes automaticamente e envia mensagens predefinidas com base em palavras-chave?",o:["Mensagem automática","Registro comercial","Geração de leads orgânicos","Análises comerciais"],c:0,e:"A Mensagem automática cumprimenta clientes, sugere FAQs e responde com base em palavras-chave — um recurso exclusivo da Business Account."},
+{m:1,q:"Quais são os três principais motivos para usar a Central de Negócios?",o:["Colaboração, centralização e responsabilidade","Criação, edição e exclusão","Alcance, frequência e leilão","Pixel, API e MMP"],c:0,e:"A Central de Negócios existe para colaboração (vários usuários), centralização (vários assets) e responsabilidade (controle de acesso)."},
+{m:1,q:"Qual destes NÃO é um asset gerenciado na Central de Negócios?",o:["Pixels","Catálogos","Audiências","Faturas de cartão de crédito pessoal"],c:3,e:"Os assets incluem contas de anúncios, pixels, catálogos, audiências e leads — não faturas pessoais."},
+{m:1,q:"Qual assistente de IA da Central de Criativos ajuda com inspiração, insights e geração/refino de scripts?",o:["TikTok Symphony Assistant","Pixel Assistant","Gerenciador de Eventos","Editor de vídeo"],c:0,e:"O TikTok Symphony Assistant é o assistente virtual com IA para criação, cobrindo inspiração, insights, scripts e práticas recomendadas."},
+{m:1,q:"Para que serve a Biblioteca de Música Comercial (CML)?",o:["Fornecer áudios licenciados para uso comercial em anúncios","Hospedar páginas de destino","Medir conversões off-line","Criar audiências semelhantes"],c:0,e:"A CML é um diretório pesquisável de áudios liberados para uso comercial em anúncios e vídeos orgânicos."},
+{m:1,q:"Qual é a diferença entre Gerente financeiro e Analista financeiro na Central de Negócios?",o:["O Gerente gerencia faturas, crédito e saldos; o Analista apenas visualiza e baixa","São idênticos","O Analista paga faturas; o Gerente só visualiza","Nenhum acessa dados financeiros"],c:0,e:"O Gerente financeiro pode solicitar crédito, pagar faturas e gerenciar saldos; o Analista financeiro apenas visualiza e baixa os detalhes."},
+
+// ===== EXPANSÃO — M2 =====
+{m:2,q:"Em qual resolução mínima o TikTok recomenda gravar o conteúdo do anúncio?",o:["480p","720p ou superior","1080p obrigatório","Não há recomendação"],c:1,e:"Grave em alta definição, 720p ou superior, mantendo o conteúdo dentro da zona segura."},
+{m:2,q:"O que é a 'zona segura' em um criativo do TikTok?",o:["A área que evita sobreposição com a interface do app","O limite de orçamento diário","A faixa etária permitida","A janela de atribuição"],c:0,e:"A zona segura mantém textos e elementos importantes longe da interface in-app (botões, legendas do sistema)."},
+{m:2,q:"Quais recursos dos Spark Ads permitem que usuários interajam com a marca criando seus próprios vídeos?",o:["Dueto e Costurar","Pixel e API","CBO e Smart+","Pulse e TopView"],c:0,e:"Dueto e Costurar deixam os usuários reagir e remixar o conteúdo da marca, ampliando o alcance na comunidade."},
+{m:2,q:"Quantas Business Accounts uma única conta de anúncios do TikTok pode gerenciar?",o:["Apenas uma","Até cinco","Ilimitadas","Duas"],c:0,e:"Uma conta de anúncios gerencia apenas uma Business Account. (Já a Central de Negócios pode gerenciar várias contas TikTok.)"},
+{m:2,q:"Quais são as principais formas de produzir criativos para o TikTok?",o:["Ferramentas próprias, criador ou agência","Apenas agências certificadas","Somente com o Symphony","Exclusivamente com criadores"],c:0,e:"Você pode usar as ferramentas internas, trabalhar com um criador (Creator Marketplace) ou com uma agência (Creative Exchange/TMP)."},
+{m:2,q:"Para que serve o modo 'Somente anúncios' em um Spark Ad?",o:["Ocultar a postagem original do tráfego orgânico","Garantir aprovação automática","Dobrar o orçamento","Ativar o cronômetro do anúncio"],c:0,e:"A conta de origem pode ativar 'Somente anúncios' para que o vídeo apareça apenas como anúncio pago, oculto do feed orgânico."},
+
+// ===== EXPANSÃO — M3 =====
+{m:3,q:"Qual destes é um setor PROIBIDO de anunciar no TikTok?",o:["Bebidas alcoólicas","Armas e artilharia","Produtos farmacêuticos","Jogos de azar"],c:1,e:"Armas e artilharia são proibidas. Álcool, jogos de azar e farmacêuticos são restritos (permitidos com limitações)."},
+{m:3,q:"Qual destes é um setor RESTRITO (e não proibido) no TikTok?",o:["Tabaco","Drogas","Bebidas alcoólicas","Falsificações"],c:2,e:"Bebidas alcoólicas são restritas. Tabaco, drogas e falsificações são proibidos."},
+{m:3,q:"Em quanto tempo, geralmente, o TikTok responde a uma contestação de anúncio rejeitado?",o:["Cerca de 24 horas","Imediatamente","7 dias","48 horas"],c:0,e:"A contestação é de um clique (na aba Campanha) e a decisão costuma sair em ~24 horas, com aviso por e-mail."},
+{m:3,q:"Em anúncios em vídeo no TikTok, o áudio é:",o:["Opcional","Obrigatório","Proibido","Permitido só em Spark Ads"],c:1,e:"O áudio (música ou som) é obrigatório em anúncios em vídeo — vídeo sem som é um motivo comum de rejeição."},
+{m:3,q:"Durante a análise, qual elemento é verificado quanto a produtos proibidos aparecendo no fundo da cena?",o:["O vídeo do anúncio","O nome da campanha","O orçamento","A janela de atribuição"],c:0,e:"O vídeo do anúncio é checado por produtos/serviços proibidos no fundo, além de qualidade e clareza visual."},
+{m:3,q:"Qual alteração no NÍVEL DO GRUPO DE ANÚNCIOS aciona uma nova análise?",o:["Segmentação (idade/localização/idioma) e lista de bloqueio Pangle","Apenas o nome da campanha","Somente o orçamento","Nada nesse nível aciona análise"],c:0,e:"No grupo de anúncios, mudar a segmentação ou a lista de bloqueio da Pangle aciona reanálise. No anúncio: vídeo, imagem, nome, URL, deeplink, perfil, rastreamento."},
+
+// ===== EXPANSÃO — M4 =====
+{m:4,q:"Com quantos dias de antecedência é possível reservar anúncios TopView?",o:["Até 30 dias","Até 90 dias","Até 225 dias","Até 365 dias"],c:2,e:"O TopView (CPM) pode ser reservado com até 225 dias de antecedência, com veiculação garantida."},
+{m:4,q:"Segundo o TikTok, os usuários são quantas vezes mais propensos a lembrar de uma marca pelo TopView?",o:["1,2x","1,5x","2x","3x"],c:1,e:"Os usuários são 1,5x mais propensos a lembrar de uma marca pelo TopView do que por outros tipos de anúncio."},
+{m:4,q:"No objetivo de Visualização focada, o que conta como uma visualização?",o:["O usuário assiste por 6s ou mais (ou interage nos primeiros 6s)","Qualquer impressão","Apenas cliques no link","Assistir 100% do vídeo"],c:0,e:"Visualização focada = assistir 6s ou mais, OU interagir (clique, share, hashtag, música) nos primeiros 6s. É faturada como CPV."},
+{m:4,q:"A otimização de Interação da comunidade possui quais duas opções?",o:["Otimização de seguidores e otimização de visitas às páginas","Instalação e retargeting","CPM e CPC","Maior valor e ROAS mínimo"],c:0,e:"Interação da comunidade otimiza para crescimento de seguidores ou para visitas a páginas (perfil, hashtag, música etc.)."},
+{m:4,q:"Qual complemento interativo está disponível APENAS para o TopView?",o:["Sticker de enquete","Surpresa do agito","Card de download","Gesto"],c:1,e:"A 'Surpresa do agito' (efeito acionado ao chacoalhar o celular) está disponível apenas para o TopView."},
+{m:4,q:"Qual destes é um complemento interativo PREMIUM?",o:["Sticker de enquete","Card de download","Mostruário pop-out","Sticker de contagem regressiva"],c:2,e:"Mostruário pop-out é premium. Card de download, enquete e contagem regressiva são complementos padrão."},
+{m:4,q:"No Pulse Premiere, seus anúncios aparecem logo após vídeos de quem?",o:["Grandes editores parceiros (ex.: Disney, BuzzFeed, Conde Nast)","Qualquer usuário","Apenas concorrentes","Contas pessoais aleatórias"],c:0,e:"O Pulse Premiere posiciona o anúncio após vídeos dos principais editores parceiros (Disney, BuzzFeed, Conde Nast etc.)."},
+{m:4,q:"A Missão de marca se baseia em qual mecânica?",o:["Crowdsourcing de conteúdo de criadores, impulsionado como In-Feed","Compra programática de TV","Anúncios em imagem estática","Retargeting de carrinho abandonado"],c:0,e:"A Missão de marca faz crowdsourcing: criadores enviam vídeos e você impulsiona os melhores como In-Feed Ads padrão (serviço gerenciado)."},
+
+// ===== EXPANSÃO — M5 =====
+{m:5,q:"Qual evento padrão é recomendado para 'quando um pagamento é confirmado'?",o:["Adicionar ao carrinho","Concluir pagamento","Visualizar conteúdo","Pesquisar"],c:1,e:"'Concluir pagamento' marca a confirmação do pagamento — evento-chave para otimização de conversões e VBO."},
+{m:5,q:"Quais parâmetros são essenciais para a otimização baseada em valor?",o:["value e currency","content_type e quantity","email e telefone","idade e gênero"],c:0,e:"value (preço) e currency (moeda) habilitam a otimização baseada em valor e o cálculo correto de ROAS."},
+{m:5,q:"Em setores sensíveis, como finanças e saúde, qual tipo de Correspondência avançada é recomendado?",o:["Automática","Manual","Nenhuma","Por cookie"],c:1,e:"Em setores regulamentados, prefira a Correspondência avançada manual, que dá controle sobre quais dados de quais eventos são enviados."},
+{m:5,q:"Quais são os dois métodos para configurar conexões de dados?",o:["Integração de parceiros e configuração manual","Pixel e cookie","CBO e Smart+","CPM e CPC"],c:0,e:"Você configura por integração de parceiros (Shopify, WooCommerce, Google Tag Manager) ou manualmente, pelo Gerenciador de Eventos."},
+{m:5,q:"Sem o Pixel nem a API de eventos, qual objetivo ainda é possível usar (mas sem medir conversões)?",o:["Conversões no website","Venda de produtos","Tráfego","Promoção no app"],c:2,e:"Sem conexão de dados, resta o objetivo de Tráfego (otimiza cliques) — mas não é possível mensurar conversões no Ads Manager."},
+{m:5,q:"Quais eventos são comuns de rastrear em campanhas de geração de leads?",o:["Clicar no botão, Enviar formulário e Entrar em contato","Adicionar ao carrinho e Comprar","Instalar e abrir o app","Curtir e compartilhar"],c:0,e:"Em geração de leads, os eventos típicos são Clicar no botão, Enviar formulário e Entrar em contato."},
+
+// ===== EXPANSÃO — M6 =====
+{m:6,q:"Quantos caracteres o nome de uma campanha pode ter?",o:["Até 64","Até 128","Até 512","Sem limite"],c:2,e:"O nome da campanha aceita até 512 caracteres."},
+{m:6,q:"Quais apps fazem parte do Pacote de Apps Globais?",o:["CapCut e Fizzo","Instagram e YouTube","Pangle e Pixel","Shopify e WooCommerce"],c:0,e:"O Pacote de Apps Globais exibe anúncios em apps como CapCut (edição) e Fizzo (leitura), além do TikTok."},
+{m:6,q:"A Pangle é uma rede de anúncios que abrange mais de quantos apps globais?",o:["1.000","10.000","100.000","1 milhão"],c:2,e:"A Pangle é uma rede mobile com mais de 100.000 apps, compatível com vídeo, imagem e intersticial."},
+{m:6,q:"Para a CBO em instalações de app, o orçamento do grupo deve cobrir quantas vezes a meta de CPA?",o:["10 vezes","20 vezes","50 vezes","100 vezes"],c:2,e:"Em instalações de app, garanta orçamento ≥ 50x a meta de CPA; para eventos/conversões, ≥ 10x o CPA atual."},
+{m:6,q:"Quando o teste A/B detecta um vencedor antecipado, o que aparece para o anunciante?",o:["Um botão 'Veicular anúncio vencedor'","O teste é cancelado","O orçamento é zerado","Nada acontece"],c:0,e:"Surge o botão 'Veicular anúncio vencedor'. O teste segue coletando dados até você pausar um dos grupos."},
+{m:6,q:"Qual é a restrição ao copiar uma campanha no TikTok Ads Manager?",o:["Só é possível copiar campanhas com o mesmo objetivo","Só copia campanhas pausadas","Limite de 2 cópias por dia","Não é possível copiar campanhas"],c:0,e:"A cópia de campanhas só funciona entre campanhas de mesmo objetivo (ex.: Conversões no website só aceita esse objetivo)."},
+{m:6,q:"Como é possível pré-visualizar um anúncio antes de publicá-lo?",o:["Lendo o QR code no app TikTok ou inserindo uma ID de usuário do TikTok","Apenas após a aprovação","Somente em PDF","Não é possível pré-visualizar"],c:0,e:"No nível do anúncio você pré-visualiza pelo QR code (lido no app) ou inserindo uma ID de usuário do TikTok."},
+{m:6,q:"Qual recurso aplica um único conjunto de otimizações de orçamento a TODOS os grupos da campanha?",o:["Otimização de Orçamento de Campanha (CBO)","Smart+","Teste A/B","Regras automatizadas"],c:0,e:"A CBO otimiza o orçamento no nível da campanha, distribuindo automaticamente entre os grupos por performance."},
+
+// ===== EXPANSÃO — M7 =====
+{m:7,q:"Qual é o tamanho mínimo de uma audiência personalizada?",o:["100","500","1.000","5.000"],c:2,e:"O tamanho mínimo de uma audiência personalizada é 1.000 usuários (mesmo mínimo da audiência-fonte para semelhantes)."},
+{m:7,q:"A audiência de 'Engajamento' pertence a qual tipo de fonte?",o:["Fonte de audiência do TikTok (secundária)","Fonte própria do anunciante","Fonte de terceiros paga","Fonte off-line"],c:0,e:"Engajamento (com vídeos, anúncios, página instantânea, LIVE) é uma fonte de audiência do próprio TikTok (secundária)."},
+{m:7,q:"O que é necessário para usar a audiência personalizada 'Tráfego no website'?",o:["Ter o Pixel do TikTok instalado","Ter um MMP","Ter uma Business Account verificada","Ter orçamento vitalício"],c:0,e:"É preciso ter o Pixel do TikTok instalado para criar audiências de tráfego no website (visitantes/ações no site)."},
+{m:7,q:"Ao criar uma audiência semelhante, a opção 'Omitir' em 'Contém origem' significa:",o:["Exibir anúncios somente para a audiência semelhante (não para a personalizada)","Excluir todos os usuários","Incluir audiências personalizadas e semelhantes","Pausar a campanha"],c:0,e:"'Omitir' mostra os anúncios apenas para a audiência semelhante; 'Incluir' mostra para a semelhante e a personalizada-fonte."},
+{m:7,q:"A Segmentação inteligente está disponível para quais objetivos?",o:["Conversões na web, Instalações do app, Tráfego e Geração de leads","Apenas Alcance","Apenas Venda de produtos","Todos os objetivos de marca"],c:0,e:"A Segmentação inteligente está disponível para Conversões na web, Instalações do app, Tráfego e Geração de leads."},
+{m:7,q:"Se o tamanho da audiência aparece como 'Muito estreito', a recomendação é:",o:["Ampliar as dimensões até 'Equilibrado' ou 'Bastante amplo'","Reduzir ainda mais","Pausar a campanha","Trocar de objetivo"],c:0,e:"Audiências muito estreitas têm dificuldade de passar pela fase de aprendizado — amplie até 'Equilibrado' ou 'Bastante amplo'."},
+
+// ===== EXPANSÃO — M8 =====
+{m:8,q:"Qual é a estratégia de lance PADRÃO para os objetivos de Alcance e Visualizações de vídeo?",o:["Veiculação máxima","Limite de custo","Maior valor","ROAS mínimo"],c:1,e:"O Limite de custo é a estratégia padrão para Alcance e Visualizações de vídeo."},
+{m:8,q:"Em um leilão de segundo preço, se A dá lance de US$8,00 e B de US$8,50, quanto B paga?",o:["US$8,50","US$8,00","US$8,01","US$16,50"],c:2,e:"No leilão de segundo preço, o vencedor (B) paga 1 centavo acima do segundo colocado: US$8,01."},
+{m:8,q:"Se uma campanha de VBO ficar pausada por mais de 24 horas, o que acontece ao reiniciá-la?",o:["Volta para a fase de aprendizado","Continua de onde parou","É excluída","Perde o orçamento"],c:0,e:"Pausar uma campanha de VBO por mais de 24h faz ela retornar à fase de aprendizado ao ser reiniciada."},
+{m:8,q:"Para Conversões na web com VBO, quantos eventos de conclusão de pagamento (com valor e moeda) são exigidos em 7 dias?",o:["10","20","30","50"],c:1,e:"A VBO para web exige a atribuição de 20 eventos de conclusão de pagamento exclusivos (com valor e moeda) em 7 dias. (Para apps, são 30.)"},
+{m:8,q:"Qual método de lance (evento de faturamento) cobra por visualização focada?",o:["CPM","CPV","CPC","oCPM"],c:1,e:"O CPV (custo por visualização) cobra por visualização focada (6s+ ou interação nos primeiros 6s)."},
+{m:8,q:"Se, com Limite de custo, o orçamento não está sendo gasto, o mais provável é que:",o:["O lance de CPA está baixo demais","O orçamento está alto demais","O criativo está perfeito","A audiência é grande demais"],c:0,e:"Orçamento parado com Limite de custo costuma indicar lance de CPA baixo demais — aumente o lance ou mude para Veiculação máxima."},
+
+// ===== EXPANSÃO — M9 =====
+{m:9,q:"No Estudo de Brand Lift, quantas respostas o TikTok busca obter por grupo?",o:["100","250","500","1.000"],c:2,e:"A meta é obter 500 respostas por grupo (tratamento e controle) para significância estatística."},
+{m:9,q:"Quando o TikTok começa a enviar as pesquisas de um Brand Lift?",o:["24 horas após a primeira ID de campanha ser lançada","Imediatamente ao criar a campanha","7 dias após o fim","No primeiro clique"],c:0,e:"As pesquisas começam 24h após a primeira ID de campanha ser lançada; o usuário pode se qualificar até 48h após ver o anúncio."},
+{m:9,q:"O Estudo de aumento de conversões está disponível para quais eventos?",o:["Eventos da web ou de apps Android (até 10 eventos)","Apenas eventos de iOS","Apenas eventos off-line","Qualquer evento, sem limite"],c:0,e:"O aumento de conversões cobre eventos da web ou de apps Android, com seleção de até 10 eventos por estudo."},
+{m:9,q:"Qual solução de mensuração usa testes A/B geográficos (cidade de tratamento vs. controle)?",o:["Aumento geográfico","Brand Lift","Modelagem de mix de mídia","Pesquisa pós-compra"],c:0,e:"O Aumento geográfico (geo lift) isola o impacto comparando uma região exposta a anúncios com uma região de controle semelhante."},
+{m:9,q:"Com que periodicidade os relatórios programados podem ser enviados?",o:["Diariamente, semanalmente, no primeiro ou no último dia do mês","Apenas diariamente","Apenas mensalmente","A cada hora"],c:0,e:"Relatórios programados podem rodar diariamente, semanalmente, no primeiro ou no último dia do mês, e ir por e-mail."},
+{m:9,q:"Qual ferramenta analisa a performance do vídeo quadro a quadro para identificar fadiga e pontos de abandono?",o:["Ferramenta de insights de vídeo","Insights da audiência","Gerenciador de Eventos","Pixel Assistant"],c:0,e:"A Ferramenta de insights de vídeo mostra a análise quadro a quadro (picos e vales), ajudando a identificar fadiga e os trechos mais eficazes."}
+];
+
+// ---------- state ----------
+let order=[], idx=0, answers={}, flags={}, shuffle=true, useTimer=true, examSize=50, timeLeft=3600, timerId=null, started=0;
+const $=id=>document.getElementById(id);
+function shuffleArr(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function scene(id){document.querySelectorAll('.scene').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');window.scrollTo(0,0)}
+
+// toggles
+$('togShuffle').onclick=function(){this.classList.toggle('on');shuffle=this.classList.contains('on')};
+$('togTimer').onclick=function(){this.classList.toggle('on');useTimer=this.classList.contains('on')};
+
+// length selector
+$('bankTotal').textContent=QUESTIONS.length;
+document.querySelectorAll('.lenbtn').forEach(b=>b.onclick=function(){
+  document.querySelectorAll('.lenbtn').forEach(x=>x.classList.remove('on'));
+  this.classList.add('on'); examSize=+this.dataset.n;
+  const n = examSize===0 ? QUESTIONS.length : examSize;
+  $('infCount').textContent = n;
+  $('infTime').textContent = Math.round(n*1.5)+'min';
+});
+
+$('startBtn').onclick=startExam;
+function startExam(){
+  let bank=QUESTIONS.map((_,i)=>i); if(shuffle)shuffleArr(bank);
+  const size = examSize===0 ? bank.length : Math.min(examSize,bank.length);
+  order = bank.slice(0,size);
+  idx=0; answers={}; flags={}; timeLeft=order.length*90; started=Date.now();
+  $('totQ').textContent=order.length;
+  buildGrid();
+  if(useTimer){$('timer').style.display='';startTimer()}else{$('timer').style.display='none'}
+  scene('scExam'); renderQ();
+}
+function startTimer(){
+  clearInterval(timerId); updateTimer();
+  timerId=setInterval(()=>{timeLeft--;updateTimer();if(timeLeft<=0){clearInterval(timerId);submit()}},1000);
+}
+function updateTimer(){
+  const m=Math.floor(timeLeft/60),s=timeLeft%60;
+  $('timer').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+  $('timer').classList.toggle('warn',timeLeft<=300);
+}
+function buildGrid(){
+  const g=$('gcells'); g.innerHTML='';
+  order.forEach((_,i)=>{
+    const b=document.createElement('button'); b.className='gcell'; b.textContent=i+1;
+    b.onclick=()=>{idx=i;renderQ()}; g.appendChild(b);
+  });
+}
+function refreshGrid(){
+  [...$('gcells').children].forEach((b,i)=>{
+    const qi=order[i];
+    b.classList.toggle('answered',answers[qi]!=null);
+    b.classList.toggle('flagged',!!flags[qi]);
+    b.classList.toggle('current',i===idx);
+  });
+}
+function renderQ(){
+  const qi=order[idx], Q=QUESTIONS[qi];
+  $('curQ').textContent=idx+1;
+  $('pbar').style.width=((idx+1)/order.length*100)+'%';
+  $('modTag').textContent='Módulo '+Q.m+' · '+MODULES[Q.m];
+  $('qText').textContent=Q.q;
+  const wrap=$('answers'); wrap.innerHTML='';
+  Q.o.forEach((opt,k)=>{
+    const el=document.createElement('div'); el.className='ans'+(answers[qi]===k?' sel':'');
+    el.innerHTML='<span class="ltr">'+String.fromCharCode(65+k)+'</span><span>'+opt+'</span>';
+    el.onclick=()=>{answers[qi]=k;renderQ()};
+    wrap.appendChild(el);
+  });
+  $('flagBtn').classList.toggle('on',!!flags[qi]);
+  $('flagBtn').innerHTML=flags[qi]?'⚑ Marcada':'⚑ Marcar p/ revisar';
+  $('prevBtn').disabled=idx===0;
+  $('nextBtn').disabled=idx===order.length-1;
+  refreshGrid();
+}
+$('prevBtn').onclick=()=>{if(idx>0){idx--;renderQ()}};
+$('nextBtn').onclick=()=>{if(idx<order.length-1){idx++;renderQ()}};
+$('flagBtn').onclick=()=>{const qi=order[idx];flags[qi]=!flags[qi];renderQ()};
+document.addEventListener('keydown',e=>{
+  if(!$('scExam').classList.contains('active'))return;
+  if(e.key==='ArrowRight'){$('nextBtn').click()}
+  else if(e.key==='ArrowLeft'){$('prevBtn').click()}
+  else if(['1','2','3','4'].includes(e.key)){const qi=order[idx];answers[qi]=+e.key-1;renderQ()}
+  else if(['a','b','c','d'].includes(e.key.toLowerCase())){const qi=order[idx];answers[qi]='abcd'.indexOf(e.key.toLowerCase());renderQ()}
+});
+
+// finish
+$('finishBtn').onclick=()=>{
+  const blank=order.filter(qi=>answers[qi]==null).length;
+  if(blank>0){
+    $('modalText').textContent='Você deixou '+blank+' quest'+(blank>1?'ões':'ão')+' em branco. Deseja finalizar mesmo assim? Em branco conta como erro.';
+    $('modal').classList.add('open');
+  }else submit();
+};
+$('modalCancel').onclick=()=>$('modal').classList.remove('open');
+$('modalConfirm').onclick=()=>{$('modal').classList.remove('open');submit();};
+
+function submit(){
+  clearInterval(timerId);
+  const total=order.length; let correct=0;
+  const perMod={}; for(let m=1;m<=9;m++)perMod[m]={c:0,t:0};
+  QUESTIONS.forEach((Q,qi)=>{ if(!order.includes(qi))return; });
+  order.forEach(qi=>{
+    const Q=QUESTIONS[qi]; perMod[Q.m].t++;
+    if(answers[qi]===Q.c){correct++;perMod[Q.m].c++}
+  });
+  const pct=Math.round(correct/total*100);
+  // ring
+  const circ=540, off=circ-(circ*pct/100);
+  setTimeout(()=>{$('ringFill').style.transition='stroke-dashoffset 1s cubic-bezier(.2,.7,.2,1)';$('ringFill').style.strokeDashoffset=off},100);
+  $('pctBig').textContent=pct+'%';
+  $('rCorrect').textContent=correct; $('rWrong').textContent=total-correct;
+  // time
+  const used=useTimer?(3600-timeLeft):Math.round((Date.now()-started)/1000);
+  $('rTime').textContent=Math.floor(used/60)+'m '+(used%60)+'s';
+  // verdict
+  const pass=pct>=80;
+  const v=$('verdict'); v.className='verdict '+(pass?'pass':'fail');
+  v.innerHTML=pass?'✓ Aprovado':'✕ Não atingiu a meta';
+  $('verdictSub').textContent=pass
+    ? 'Excelente! Você passou da meta de 80%. Revise o gabarito para zerar os últimos erros antes do exame real.'
+    : 'Faltou pouco. A meta de preparação é 80% — revise os módulos com menor desempenho abaixo e refaça o simulado.';
+  // module breakdown
+  const rows=$('modRows'); rows.innerHTML='';
+  for(let m=1;m<=9;m++){
+    if(perMod[m].t===0)continue;
+    const p=Math.round(perMod[m].c/perMod[m].t*100);
+    const row=document.createElement('div'); row.className='mrow';
+    row.innerHTML='<span class="mname">'+m+'. '+MODULES[m]+'</span>'+
+      '<span class="mtrack"><i style="width:'+p+'%"></i></span>'+
+      '<span class="mscore" style="color:'+(p>=80?'var(--green)':p>=50?'var(--gold)':'var(--magenta)')+'">'+perMod[m].c+'/'+perMod[m].t+'</span>';
+    rows.appendChild(row);
+  }
+  buildReview('all');
+  $('reviewBlock').style.display='none';
+  scene('scResult');
+}
+
+function buildReview(filter){
+  const list=$('reviewList'); list.innerHTML='';
+  order.forEach((qi,i)=>{
+    const Q=QUESTIONS[qi]; const ua=answers[qi]; const ok=ua===Q.c;
+    if(filter==='wrong'&&ok)return;
+    if(filter==='correct'&&!ok)return;
+    const d=document.createElement('div'); d.className='rev-q '+(ok?'ok':'no');
+    let html='<div class="top"><div class="qx">'+(i+1)+'. '+Q.q+'</div><span class="badge '+(ok?'ok':'no')+'">'+(ok?'Acertou':'Errou')+'</span></div>';
+    html+='<div class="rev-line cor"><span class="tag">Correta:</span> <span class="txt">'+String.fromCharCode(65+Q.c)+') '+Q.o[Q.c]+'</span></div>';
+    if(!ok){
+      html+='<div class="rev-line you"><span class="tag">Sua resposta:</span> <span class="txt">'+(ua!=null?String.fromCharCode(65+ua)+') '+Q.o[ua]:'(em branco)')+'</span></div>';
+    }
+    html+='<div class="rev-exp"><b>Por quê:</b> '+Q.e+'</div>';
+    d.innerHTML=html; list.appendChild(d);
+  });
+  if(!list.children.length)list.innerHTML='<p class="muted center" style="padding:20px">Nenhuma questão neste filtro. 🎉</p>';
+}
+document.querySelectorAll('.fbtn').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.fbtn').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); buildReview(b.dataset.f);
+});
+$('reviewBtn').onclick=()=>{$('reviewBlock').style.display='block';$('reviewBlock').scrollIntoView({behavior:'smooth'})};
+$('retryBtn').onclick=$('retryBtn2').onclick=()=>{scene('scStart')};
+</script>
+</body>
+</html>
